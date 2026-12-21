@@ -2,7 +2,7 @@
   "name": "Gerüstbau-KI",
   "short_name": "Gerüstbau-KI",
   "lang": "de",
-  "start_url": "./",
+  "start_url": "./menu.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
