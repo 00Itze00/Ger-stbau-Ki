@@ -1,1 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerüstbau-KI – Prüfungstrainer</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000000;
+  color: #333333;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #333333;
+  color: white;
+  padding: 24px;
+  text-align: center;
+  border-bottom: 3px solid #d4af37;
+}
+header img {
+  width: 180px;
+  max-width: 100%;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 16px;
+}
+section, details {
+  background: #f5f5f5;
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border-left: 5px solid #d4af37;
+}
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+button, .link {
+  display: block;
+  width: 100%;
+  background: #d4af37;
+  color: #000000;
+  border: none;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+footer {
+  color: #cccccc;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+<body>
 
+<header>
+<img src="./Industrielles Gerüstbau-KI-Logo.png"
+alt="Gerüstbau-KI">
+<h1>Montageleiter-Trainer</h1>
+<p>Lernen – Verstehen – Prüfen</p>
+</header>
+
+<main>
+
+<a class="link" href="menu.html">
+Zurück zum Hauptmenü
+</a>
+
+<section>
+<h2>Montageleiter Lernbereich</h2>
+<p>Wähle ein Lernkapitel und teste
+anschließend dein Wissen.</p>
+</section>
+
+<details>
+<summary>1. Grundlagen Gerüstbau</summary>
+<p>Gerüstarten, Rahmen, Ständer, Riegel,
+Diagonalen, Beläge, Seitenschutz,
+Fußspindeln und Verankerungen.</p>
+<p>Merksatz: Jedes Bauteil erfüllt
+eine bestimmte Funktion.</p>
+</details>
+
+<details>
+<summary>2. Normen und Regelwerke</summary>
+<p>Wichtige Grundlagen sind die
+Betriebssicherheitsverordnung,
+TRBS 2121 Teil 1, DIN EN 12810,
+DIN EN 12811 und die einschlägigen
+DGUV-Regelwerke.</p>
+<p>Die gültigen Herstelleranleitungen
+sind systembezogen zu beachten.</p>
+</details>
+
+<details>
+<summary>3. Arbeitssicherheit</summary>
+<p>Gefährdungsbeurteilung,
+Unterweisung, Absturzschutz,
+PSAgA und Rettungskonzept.</p>
+<p>Technische Schutzmaßnahmen haben
+grundsätzlich Vorrang vor
+personenbezogenen Maßnahmen.</p>
+</details>
+
+<details>
+<summary>4. Last- und Breitenklassen</summary>
+<p>Gleichmäßig verteilte Nutzlasten:</p>
+<p>LK 1: 0,75 kN/m²<br>
+LK 2: 1,50 kN/m²<br>
+LK 3: 2,00 kN/m²<br>
+LK 4: 3,00 kN/m²<br>
+LK 5: 4,50 kN/m²<br>
+LK 6: 6,00 kN/m²</p>
+<p>Weitere Lastanforderungen und
+Herstellervorgaben beachten.</p>
+<p>Breitenklassen: W06, W09, W12,
+W15, W18, W21 und W24.</p>
+</details>
+
+<details>
+<summary>5. Bodenpressung und Mathematik</summary>
+<p>Fläche = Länge × Breite</p>
+<p>Bodenpressung = Kraft / Fläche</p>
+<p>Beispiel: 8 kN / 0,16 m²
+= 50 kN/m².</p>
+<p>Die berechnete Bodenpressung
+muss mit der zulässigen
+Bodenpressung verglichen werden.</p>
+</details>
+
+<details>
+<summary>6. Verankerung und Standsicherheit</summary>
+<p>Verankerungen müssen entsprechend
+der vorgesehenen Gerüstkonfiguration
+und dem erforderlichen
+Standsicherheitsnachweis
+ausgeführt werden.</p>
+<p>Fehlende Verankerungen können
+die Standsicherheit gefährden.</p>
+</details>
+
+<details>
+<summary>7. Prüfung und Dokumentation</summary>
+<p>Gerüste müssen vor der Verwendung
+entsprechend den geltenden
+Anforderungen geprüft werden.</p>
+<p>Mängel dokumentieren und
+gefährdete Bereiche sichern.</p>
+</details>
+
+<details>
+<summary>8. Montageplanung</summary>
+<p>Materialbedarf, Personal,
+Transport, Untergrund,
+Montageablauf und
+Gefährdungen berücksichtigen.</p>
+</details>
+
+<details>
+<summary>9. Mitarbeiterführung</summary>
+<p>Arbeitsaufgaben eindeutig verteilen,
+Mitarbeiter unterweisen,
+Arbeitsabläufe überwachen
+und bei Gefahren eingreifen.</p>
+</details>
+
+<section>
+<h2>Prüfungstraining</h2>
+<p id="stand"></p>
+<h3 id="frage"></h3>
+<div id="antworten"></div>
+<p id="ergebnis" role="status"></p>
+<button id="weiter" onclick="naechste()">
+Nächste Frage
+</button>
+<button onclick="start()">
+Training neu starten
+</button>
+</section>
+
+<section>
+<h3>Wichtiger Hinweis</h3>
+<p>Diese Testversion dient der
+Ausbildung und Prüfungsvorbereitung.
+Sie ersetzt keine Herstelleranleitung,
+Gefährdungsbeurteilung, fachkundige
+Prüfung oder statischen Nachweis.</p>
+</section>
+
+</main>
+
+<footer>
+Gerüstbau-KI | Lerntrainer 2026
+</footer>
+
+<script>
+const fragen = [
+{
+f: "Was hat bei akuter Gefahr Vorrang?",
+a: ["Weiterarbeiten", "Arbeit stoppen und Bereich sichern", "Pause verschieben"],
+r: 1,
+e: "Bei akuter Gefahr muss die gefährliche Tätigkeit eingestellt werden."
+},
+{
+f: "Welche Flächenlast gehört zur Lastklasse 3?",
+a: ["1,5 kN/m²", "3,0 kN/m²", "2,0 kN/m²"],
+r: 2,
+e: "Lastklasse 3 entspricht 2,0 kN/m² gleichmäßig verteilter Nutzlast."
+},
+{
+f: "Wie groß ist die Bodenpressung bei 8 kN auf 0,16 m²?",
+a: ["50 kN/m²", "25 kN/m²", "80 kN/m²"],
+r: 0,
+e: "8 geteilt durch 0,16 ergibt 50 kN/m²."
+},
+{
+f: "Was ist bei einer fehlenden erforderlichen Verankerung zu tun?",
+a: ["Ignorieren", "Arbeit im Gefahrenbereich stoppen und Mangel fachgerecht beheben", "Belastung erhöhen"],
+r: 1,
+e: "Die Standsicherheit muss wieder sichergestellt werden."
+},
+{
+f: "Welche Schutzmaßnahmen haben grundsätzlich Vorrang?",
+a: ["Personenbezogene", "Keine", "Technische"],
+r: 2,
+e: "Technische Maßnahmen haben grundsätzlich Vorrang."
+},
+{
+f: "Was bedeutet AuV?",
+a: ["Aufbau- und Verwendungsanleitung", "Arbeits- und Verkehrsordnung", "Anker- und Verbindungsprüfung"],
+r: 0,
+e: "Die AuV enthält systembezogene Herstelleranweisungen."
+},
+{
+f: "Welche Flächenlast gehört zur Lastklasse 4?",
+a: ["2,0 kN/m²", "3,0 kN/m²", "6,0 kN/m²"],
+r: 1,
+e: "Lastklasse 4 entspricht 3,0 kN/m² gleichmäßig verteilter Nutzlast."
+},
+{
+f: "Wie groß ist eine Unterlage von 0,5 × 0,5 m?",
+a: ["1,0 m²", "0,5 m²", "0,25 m²"],
+r: 2,
+e: "0,5 mal 0,5 ergibt 0,25 m²."
+},
+{
+f: "Was ist vor dem Einsatz von PSAgA zu berücksichtigen?",
+a: ["Geeignete Anschlagpunkte, Unterweisung und Rettungskonzept", "Nur die Farbe des Gurtes", "Nichts"],
+r: 0,
+e: "Die sichere Anwendung und Rettung müssen vorbereitet sein."
+},
+{
+f: "Ersetzt eine einfache Rechen-App einen statischen Nachweis?",
+a: ["Immer", "Nein", "Bei kleinen Gerüsten immer"],
+r: 1,
+e: "Eine vereinfachte Rechenhilfe ersetzt keinen erforderlichen statischen Nachweis."
+}
+];
+
+let nummer = 0;
+let punkte = 0;
+let beantwortet = false;
+
+function anzeigen() {
+  beantwortet = false;
+  document.getElementById("ergebnis").textContent = "";
+  document.getElementById("antworten").innerHTML = "";
+  document.getElementById("stand").textContent =
+    "Frage " + (nummer + 1) + " von " +
+    fragen.length + " | Punkte: " + punkte;
+
+  const q = fragen[nummer];
+  document.getElementById("frage").textContent = q.f;
+  document.getElementById("weiter").disabled = true;
+
+  q.a.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () => pruefen(i);
+    document.getElementById("antworten").appendChild(b);
+  });
+}
+
+function pruefen(i) {
+  if (beantwortet) return;
+  beantwortet = true;
+  const q = fragen[nummer];
+  const richtig = i === q.r;
+
+  if (richtig) punkte++;
+
+  document.getElementById("ergebnis").textContent =
+    (richtig ? "Richtig! " : "Leider falsch. ") + q.e;
+
+  document.getElementById("stand").textContent =
+    "Frage " + (nummer + 1) + " von " +
+    fragen.length + " | Punkte: " + punkte;
+
+  const buttons = document.querySelectorAll("#antworten button");
+  buttons.forEach((b, index) => {
+    b.disabled = true;
+    if (index === q.r) {
+      b.style.background = "#237a38";
+      b.style.color = "#ffffff";
+    } else if (index === i) {
+      b.style.background = "#a52626";
+      b.style.color = "#ffffff";
+    }
+  });
+
+  document.getElementById("weiter").disabled = false;
+}
+
+function naechste() {
+  if (!beantwortet) return;
+  nummer++;
+
+  if (nummer >= fragen.length) {
+    document.getElementById("frage").textContent =
+      "Training abgeschlossen!";
+    document.getElementById("stand").textContent =
+      punkte + " von " + fragen.length + " Punkten";
+    document.getElementById("antworten").innerHTML = "";
+    document.getElementById("ergebnis").textContent =
+      "Ergebnis: " + Math.round(punkte / fragen.length * 100) + "%";
+    document.getElementById("weiter").disabled = true;
+    return;
+  }
+  anzeigen();
+}
+
+function start() {
+  nummer = 0;
+  punkte = 0;
+  anzeigen();
+}
+
+start();
+</script>
+
+</body>
+</html>
