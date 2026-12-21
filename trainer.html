@@ -1,100 +1,668 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerüstbau-KI – Lerntrainer V2</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #080808;
-  color: #eeeeee;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
-header {
-  background: #292929;
-  padding: 24px;
-  text-align: center;
-  border-bottom: 3px solid #d4af37;
-}
-header img {
-  width: 180px;
-  max-width: 100%;
-}
-h1, h2, h3 {
-  color: #d4af37;
-}
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 16px;
-}
-section, details {
-  background: #242424;
-  padding: 18px;
-  margin-bottom: 14px;
-  border-radius: 10px;
-  border-left: 4px solid #d4af37;
-  scroll-margin-top: 100px;
-}
-summary {
-  co…
-[18:05, 21.12.2026] Sven: <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gerüstbau-KI Trainer 3.0</title>
 <style>
-body{background:#101010;color:#ffd54a;font:16px system-ui;margin:auto;max-width:900px;padding:18px}
-section,article{background:#242424;border:1px solid #555;border-radius:12px;padding:16px;margin:12px 0}
+*{box-sizing:border-box}
+body{
+background:#101010;
+color:#ffd54a;
+font:16px system-ui,sans-serif;
+margin:auto;
+max-width:900px;
+padding:18px
+}
+section,article{
+background:#242424;
+border:1px solid #555;
+border-radius:12px;
+padding:16px;
+margin:12px 0
+}
 button,a{color:#ffd54a}
-button{background:#333;border:1px solid #ffd54a;border-radius:8px;padding:12px;margin:5px;cursor:pointer;font:inherit}
-button:disabled{opacity:.65}
-button.active{background:#ffd54a;color:#111}
+button{
+background:#333;
+border:1px solid #ffd54a;
+border-radius:8px;
+padding:12px;
+margin:5px;
+cursor:pointer;
+font:inherit
+}
+button:disabled{opacity:.75}
+button.active{
+background:#ffd54a;
+color:#111
+}
+button.wrong{
+background:#922b21;
+color:white
+}
 p,li{color:#eee}
-#answers button{display:block;width:100%;text-align:left;margin:8px 0}
-a{display:inline-block;padding:8px}
+#answers button{
+display:block;
+width:100%;
+text-align:left;
+margin:8px 0
+}
+a{
+display:inline-block;
+padding:8px
+}
 small{color:#ccc}
+h1,h2,h3{overflow-wrap:anywhere}
+progress{
+width:100%;
+accent-color:#ffd54a
+}
 </style>
 </head>
 <body>
-<h1>Gerüstbau-KI</h1>
+
+<h1>GERÜSTBAU-KI</h1>
 <h2>Trainer 3.0</h2>
+
 <a href="menu.html">← Hauptmenü</a>
+
 <section id="roles"></section>
+
 <nav>
 <button onclick="show('learn')">Lernkapitel</button>
 <button onclick="show('rules')">Regelwerk</button>
 <button onclick="start()">Training starten</button>
 </nav>
+
 <section id="content"></section>
-<small>Übungsmaterial, keine offizielle Prüfung oder statischer Nachweis. Herstellerunterlagen, Gefährdungsbeurteilung und geltende Vorschriften beachten. Fachliche Prüfung vor öffentlicher Nutzung erforderlich.</small>
+
+<small>
+Übungsmaterial – keine offizielle Prüfung und kein statischer Nachweis.
+Herstellerunterlagen, Gefährdungsbeurteilung und geltende Vorschriften beachten.
+Fachliche Prüfung vor öffentlicher Nutzung erforderlich.
+</small>
+
 <script>
 const data={
+
 'Gerüstbaumonteur':[
-['Bauteile','Welche Aufgabe hat die Fußspindel?','Höhenausgleich und Lastübertragung','Seitenschutz','Verankerung'],
-['Seitenschutz','Was gehört zum üblichen dreiteiligen Seitenschutz?','Geländerholm, Zwischenholm, Bordbrett','Nur Bordbrett','Nur Diagonale'],
-['Untergrund','Was ist vor dem Aufbau zu prüfen?','Tragfähigkeit und Beschaffenheit','Nur die Farbe','Nur die Uhrzeit'],
-['Montage','Welche Unterlagen sind zu beachten?','Aufbau- und Verwendungsanleitung','Nur Lieferschein','Nur Wetterbericht'],
-['Absturz','Welche Schutzmaßnahme hat grundsätzlich Vorrang?','Technische Schutzmaßnahmen','Persönliche Maßnahmen immer zuerst','Keine'],
-['Bauteile','Was tun bei beschädigten tragenden Teilen?','Aussortieren und melden','Einbauen','Überstreichen'],
-['Zugang','Wie wird eine Gerüstlage betreten?','Über vorgesehenen sicheren Zugang','Über Außengeländer','Über Anker'],
-['Verankerung','Eine erforderliche Verankerung fehlt. Was tun?','Arbeit stoppen, Bereich sichern und melden','Weiterarbeiten','Belag entfernen'],
-['Lastklasse','Welche gleichmäßig verteilte Flächenlast gehört zur Lastklasse 3?','2,0 kN/m²','6,0 kN/m²','0,5 kN/m²'],
-['Bodenpressung','8 kN auf 0,16 m² ergeben rechnerisch?','50 kN/m²','5 kN/m²','80 kN/m²'],
-['Beläge','Was ist bei Belägen zu kontrollieren?','Sicherer Sitz und Zustand','Nur Farbe','Nur Gewicht'],
-['PSAgA','Was ist bei PSAgA erforderlich?','Unterweisung, geeignete Anschlagpunkte und Rettungskonzept','Nur Helm','Nur Handschuhe'],
-['Wetter','Was tun bei gefährlichen Wetterbedingungen?','Arbeit einstellen und Gefährdung beurteilen','Schneller arbeiten','Ignorieren'],
-['Nutzung','Darf ein Nutzer eigenmächtig Anker entfernen?','Nein','Immer','Bei Sonnenschein'],
-['Transport','Wie sind Bauteile zu transportieren?','Gegen Herabfallen und Verrutschen sichern','Lose stapeln','Werfen']
+
+['Bauteile',
+'Welche Aufgabe hat die Fußspindel?',
+'Höhenausgleich und Lastübertragung',
+'Seitenschutz',
+'Verankerung'],
+
+['Seitenschutz',
+'Was gehört zum üblichen dreiteiligen Seitenschutz?',
+'Geländerholm, Zwischenholm, Bordbrett',
+'Nur Bordbrett',
+'Nur Diagonale'],
+
+['Untergrund',
+'Was ist vor dem Aufbau zu prüfen?',
+'Tragfähigkeit und Beschaffenheit',
+'Nur die Farbe',
+'Nur die Uhrzeit'],
+
+['Montage',
+'Welche Unterlagen sind zu beachten?',
+'Aufbau- und Verwendungsanleitung',
+'Nur Lieferschein',
+'Nur Wetterbericht'],
+
+['Absturz',
+'Welche Schutzmaßnahme hat grundsätzlich Vorrang?',
+'Technische Schutzmaßnahmen',
+'Persönliche Maßnahmen immer zuerst',
+'Keine'],
+
+['Bauteile',
+'Was tun bei beschädigten tragenden Teilen?',
+'Aussortieren und melden',
+'Einbauen',
+'Überstreichen'],
+
+['Zugang',
+'Wie wird eine Gerüstlage betreten?',
+'Über vorgesehenen sicheren Zugang',
+'Über Außengeländer',
+'Über Anker'],
+
+['Verankerung',
+'Eine erforderliche Verankerung fehlt. Was tun?',
+'Arbeit stoppen, Bereich sichern und melden',
+'Weiterarbeiten',
+'Belag entfernen'],
+
+['Lastklasse',
+'Welche gleichmäßig verteilte Flächenlast gehört zur Lastklasse 3?',
+'2,0 kN/m²',
+'6,0 kN/m²',
+'0,5 kN/m²'],
+
+['Bodenpressung',
+'8 kN auf 0,16 m² ergeben rechnerisch?',
+'50 kN/m²',
+'5 kN/m²',
+'80 kN/m²'],
+
+['Beläge',
+'Was ist bei Belägen zu kontrollieren?',
+'Sicherer Sitz und Zustand',
+'Nur Farbe',
+'Nur Gewicht'],
+
+['PSAgA',
+'Was ist bei PSAgA erforderlich?',
+'Unterweisung, geeignete Anschlagpunkte und Rettungskonzept',
+'Nur Helm',
+'Nur Handschuhe'],
+
+['Wetter',
+'Was tun bei gefährlichen Wetterbedingungen?',
+'Arbeit einstellen und Gefährdung beurteilen',
+'Schneller arbeiten',
+'Ignorieren'],
+
+['Nutzung',
+'Darf ein Nutzer eigenmächtig Anker entfernen?',
+'Nein',
+'Immer',
+'Bei Sonnenschein'],
+
+['Transport',
+'Wie sind Bauteile zu transportieren?',
+'Gegen Herabfallen und Verrutschen sichern',
+'Lose stapeln',
+'Werfen']
+
 ],
+
 'Kolonnenführer':[
-['Organisation','Was steht vor Arbeitsbeginn an?','Auftrag, Gefährdungen und Aufgaben klären','Sofort aufbauen','Nur Material zählen'],
-['Führung','Wie werden Aufgaben verteilt?','Nach Qualifikation und Unterweisung','Zufällig','Nur nach Alter'],
-['Material','Was tun bei Materialmangel?','Melden und sichere Lösung abstimmen','Ungeeignete Teile verwenden','Anker weglassen'],
-['Kommunikation','Wie werden Änderungen weitergegeben?','Klar und nachvollziehbar','Gar nicht','Nur beiläufig'],
-['Sicherheit','Bei unmittelbarer Gefahr?','Arbeit stoppen und Bereich sichern','Weiterarbeiten','Pause abwarten'],
-['Logistik','Was ist bei Lagerflächen wichtig?…
+
+['Organisation',
+'Was steht vor Arbeitsbeginn an?',
+'Auftrag, Gefährdungen und Aufgaben klären',
+'Sofort aufbauen',
+'Nur Material zählen'],
+
+['Führung',
+'Wie werden Aufgaben verteilt?',
+'Nach Qualifikation und Unterweisung',
+'Zufällig',
+'Nur nach Alter'],
+
+['Material',
+'Was tun bei Materialmangel?',
+'Melden und sichere Lösung abstimmen',
+'Ungeeignete Teile verwenden',
+'Anker weglassen'],
+
+['Kommunikation',
+'Wie werden Änderungen weitergegeben?',
+'Klar und nachvollziehbar',
+'Gar nicht',
+'Nur beiläufig'],
+
+['Sicherheit',
+'Was tun bei unmittelbarer Gefahr?',
+'Arbeit stoppen und Bereich sichern',
+'Weiterarbeiten',
+'Pause abwarten'],
+
+['Logistik',
+'Was ist bei Lagerflächen wichtig?',
+'Tragfähigkeit und sichere Verkehrswege',
+'Nur Nähe',
+'Nur Farbe'],
+
+['Qualität',
+'Was tun bei Abweichung von Montagevorgaben?',
+'Klären und erforderlichen Nachweis einholen',
+'Improvisieren',
+'Verbergen'],
+
+['Unterweisung',
+'Wann müssen Beschäftigte unterwiesen werden?',
+'Vor relevanter Tätigkeit, regelmäßig und anlassbezogen',
+'Nur nach Unfall',
+'Nie'],
+
+['Rettung',
+'Was muss vor PSAgA-Einsatz organisiert sein?',
+'Wirksame Rettung',
+'Nur Telefon',
+'Nur Warnweste'],
+
+['Zeitplanung',
+'Was hat bei Termindruck Vorrang?',
+'Sicherheit',
+'Geschwindigkeit',
+'Materialersparnis'],
+
+['Übergabe',
+'Was ist bei Schichtwechsel wichtig?',
+'Offene Gefahren und Arbeitsstand mitteilen',
+'Nichts',
+'Nur Namen'],
+
+['Absperrung',
+'Warum Montagebereich sichern?',
+'Dritte vor Gefährdungen schützen',
+'Dekoration',
+'Material markieren'],
+
+['Kontrolle',
+'Wer darf eine erforderliche Prüfung durchführen?',
+'Eine entsprechend befähigte Person',
+'Jeder Besucher',
+'Nur Fahrer'],
+
+['Dokumentation',
+'Was tun bei festgestelltem Mangel?',
+'Dokumentieren, melden und Abhilfe veranlassen',
+'Löschen',
+'Ignorieren'],
+
+['Team',
+'Wie mit unklarer Anweisung umgehen?',
+'Nachfragen und klären',
+'Raten',
+'Verschweigen']
+
+],
+
+'Montageleiter':[
+
+['Regelwerk',
+'Welche TRBS behandelt Absturzgefährdung bei Gerüsten?',
+'TRBS 2121 Teil 1',
+'TRBS 1111 allein',
+'Keine'],
+
+['Verankerung',
+'Ein erforderlicher Anker fehlt. Was tun?',
+'Arbeit stoppen, sichern und fachgerecht klären',
+'Weiterarbeiten',
+'Nur fotografieren'],
+
+['Bodenpressung',
+'15 kN auf 0,25 m² ergeben?',
+'60 kN/m²',
+'15 kN/m²',
+'3,75 kN/m²'],
+
+['Bodenpressung',
+'50 kN/m² bei zulässigen 30 kN/m²?',
+'Grenze überschritten',
+'Zulässig',
+'Gleich'],
+
+['Feldlast',
+'2,5 m × 1 m × 2 kN/m² ergeben?',
+'5 kN',
+'2 kN',
+'10 kN'],
+
+['Lastklasse',
+'Lastklasse 4 entspricht welcher gleichmäßig verteilten Flächenlast?',
+'3 kN/m²',
+'2 kN/m²',
+'6 kN/m²'],
+
+['Breitenklasse',
+'W06 bezeichnet welche Breite?',
+'0,60 bis unter 0,90 m',
+'Genau 6 m',
+'Unter 0,30 m'],
+
+['Standsicherheit',
+'Was tun bei Abweichung von nachgewiesener Ausführung?',
+'Erforderlichen Nachweis klären',
+'Automatisch zulässig',
+'Nur schätzen'],
+
+['Prüfung',
+'Was ist vor erstmaliger Nutzung nach Montage erforderlich?',
+'Erforderliche Prüfung durch befähigte Person',
+'Nur Foto',
+'Keine Kontrolle'],
+
+['Gefährdung',
+'Wann Gefährdungsbeurteilung aktualisieren?',
+'Bei relevanten Änderungen oder neuen Erkenntnissen',
+'Nie',
+'Nur alle zehn Jahre'],
+
+['Lasten',
+'Darf eine Flächenlastberechnung einen Standsicherheitsnachweis ersetzen?',
+'Nein',
+'Immer',
+'Bei kleinen Gerüsten'],
+
+['Wind',
+'Was kann eine Gerüstbekleidung verändern?',
+'Windlasten und Verankerungsanforderungen',
+'Nur Optik',
+'Nichts'],
+
+['Dokumentation',
+'Was gehört zur Prüfaufzeichnung?',
+'Prüfumfang, Ergebnis und prüfende Person',
+'Nur Preis',
+'Nur Farbe'],
+
+['Schutz',
+'Was hat grundsätzlich Vorrang vor PSAgA?',
+'Geeignete technische Schutzmaßnahmen',
+'Zeitgewinn',
+'Nichts'],
+
+['Rettung',
+'Was ist bei Auffangsystemen vorab zu planen?',
+'Zeitnahe sichere Rettung',
+'Nur Materialrückgabe',
+'Nur Feierabend']
+
+],
+
+'Gerüstbaumeister':[
+
+['Kalkulation',
+'Was gehört zu einer Angebotskalkulation?',
+'Lohn, Material, Geräte, Gemeinkosten und weitere Zuschläge',
+'Nur Lohn',
+'Nur Umsatzsteuer'],
+
+['Kalkulation',
+'10 Stunden zu 40 Euro ergeben?',
+'400 Euro',
+'40 Euro',
+'4000 Euro'],
+
+['Betrieb',
+'Was ist Liquidität?',
+'Fähigkeit, fällige Zahlungen zu leisten',
+'Gewinn allein',
+'Materialbestand allein'],
+
+['Ausbildung',
+'Was ist ein Lernziel?',
+'Beschriebene angestrebte Kompetenz',
+'Nur Arbeitszeit',
+'Nur Werkzeug'],
+
+['Führung',
+'Wie wird Feedback gegeben?',
+'Konkret, sachlich und nachvollziehbar',
+'Nur pauschal',
+'Gar nicht'],
+
+['Technik',
+'Was tun bei einer Sonderkonstruktion?',
+'Erforderliche Nachweise und Planung sicherstellen',
+'Nur Erfahrung nutzen',
+'Anker weglassen'],
+
+['Vertrag',
+'Warum Leistungsumfang dokumentieren?',
+'Zur Klarheit über vereinbarte Leistungen',
+'Nur Dekoration',
+'Nicht nötig'],
+
+['Arbeitsschutz',
+'Wer organisiert betrieblichen Arbeitsschutz?',
+'Arbeitgeber im Rahmen seiner Pflichten',
+'Nur Kunde',
+'Nur Lieferant'],
+
+['Qualität',
+'Was ist Ziel einer Ursachenanalyse?',
+'Wiederholung von Fehlern vermeiden',
+'Schuldige suchen',
+'Mängel verbergen'],
+
+['Planung',
+'Was gehört zur Kapazitätsplanung?',
+'Personal, Material und Termine',
+'Nur Farbe',
+'Nur Rechnungen'],
+
+['Kosten',
+'Was sind variable Kosten?',
+'Kosten, die sich mit der Leistung verändern',
+'Immer unveränderliche Miete',
+'Nur Gewinn'],
+
+['Ausbildung',
+'Wie wird Lernerfolg geprüft?',
+'Durch passende Aufgaben und Rückmeldung',
+'Nur Anwesenheit',
+'Nie'],
+
+['Nachträge',
+'Was tun bei zusätzlicher Leistung?',
+'Vertragliche Grundlage und Vergütung klären',
+'Immer gratis',
+'Nie dokumentieren'],
+
+['Beschaffung',
+'Was ist bei Systembauteilen zu beachten?',
+'Zulässigkeit und Kompatibilität',
+'Nur günstigster Preis',
+'Nur Farbe'],
+
+['Verantwortung',
+'Ersetzt Delegation jede Kontrollpflicht?',
+'Nein',
+'Immer',
+'Nur mündlich']
+
+]
+
+};
+
+let role=Object.keys(data)[0];
+let i=0;
+let score=0;
+let questions=[];
+let answered=false;
+
+const c=document.getElementById('content');
+
+function el(tag,t,parent){
+const e=document.createElement(tag);
+e.textContent=t;
+parent.append(e);
+return e;
+}
+
+function roles(){
+const r=document.getElementById('roles');
+r.replaceChildren();
+
+el('h3','Ausbildungsbereich auswählen',r);
+
+Object.keys(data).forEach(k=>{
+const b=el('button',k,r);
+b.className=k===role?'active':'';
+
+b.onclick=()=>{
+role=k;
+roles();
+show('learn');
+};
+});
+}
+
+function show(mode){
+c.replaceChildren();
+el('h2',role,c);
+
+if(mode==='learn'){
+
+el('h3','Lernkapitel',c);
+
+data[role].forEach(q=>{
+const a=el('article','',c);
+el('h3',q[0],a);
+el('p',q[1],a);
+el('p','Antwort: '+q[2],a);
+});
+
+}else{
+
+el('h3','Vorschriften und Regelwerk',c);
+
+const links=[
+['Arbeitsschutzgesetz',
+'https://www.gesetze-im-internet.de/arbschg/'],
+
+['Betriebssicherheitsverordnung',
+'https://www.gesetze-im-internet.de/betrsichv_2015/'],
+
+['BAuA – Technische Regeln für Betriebssicherheit',
+'https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS.html'],
+
+['BG BAU',
+'https://www.bgbau.de/']
+];
+
+links.forEach(([t,u])=>{
+const a=el('a',t,c);
+a.href=u;
+a.target='_blank';
+a.rel='noopener noreferrer';
+});
+
+}
+}
+
+function shuffle(a){
+a=[...a];
+
+for(let j=a.length-1;j>0;j--){
+const k=Math.floor(Math.random()*(j+1));
+[a[j],a[k]]=[a[k],a[j]];
+}
+
+return a;
+}
+
+function start(){
+questions=shuffle(data[role]);
+i=0;
+score=0;
+render();
+}
+
+function render(){
+c.replaceChildren();
+
+el('h2',role,c);
+
+if(i===questions.length){
+
+const percent=Math.round(
+score/questions.length*100
+);
+
+el('h3','Training abgeschlossen',c);
+
+el('h2',percent+' %',c);
+
+el('p',
+score+' von '+questions.length+' Punkten',
+c);
+
+el('p',
+'Falsche Antworten: '+(questions.length-score),
+c);
+
+el('p',
+'Keine offizielle Prüfungsbewertung.',
+c);
+
+el('button',
+'Erneut trainieren',
+c).onclick=start;
+
+el('button',
+'Zurück zu den Lernkapiteln',
+c).onclick=()=>show('learn');
+
+return;
+}
+
+answered=false;
+
+const q=questions[i];
+
+el('p',
+'Frage '+(i+1)+' von '+questions.length+
+' | Punkte: '+score,
+c);
+
+const progress=el('progress','',c);
+progress.max=questions.length;
+progress.value=i;
+
+el('h3',q[1],c);
+
+const a=el('div','',c);
+a.id='answers';
+
+const f=el('p','',c);
+
+const next=el('button','Weiter',c);
+next.disabled=true;
+
+next.onclick=()=>{
+i++;
+render();
+};
+
+shuffle(q.slice(2)).forEach(v=>{
+
+const b=el('button',v,a);
+
+b.onclick=()=>{
+
+if(answered)return;
+
+answered=true;
+
+if(v===q[2]){
+score++;
+f.textContent='Richtig!';
+}else{
+b.className='wrong';
+f.textContent=
+'Leider falsch. Richtige Antwort: '+q[2];
+}
+
+Array.from(a.children).forEach(x=>{
+x.disabled=true;
+
+if(x.textContent===q[2]){
+x.className='active';
+}
+});
+
+progress.value=i+1;
+next.disabled=false;
+
+};
+
+});
+
+}
+
+roles();
+show('learn');
+
+</script>
+</body>
+</html>
