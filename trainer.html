@@ -1,20 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerüstbau-KI – Prüfungstrainer</title>
+<title>Gerüstbau-KI – Lerntrainer V2</title>
 <style>
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #000000;
-  color: #333333;
+  background: #080808;
+  color: #eeeeee;
   font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
 header {
-  background: #333333;
-  color: white;
+  background: #292929;
   padding: 24px;
   text-align: center;
   border-bottom: 3px solid #d4af37;
@@ -23,27 +24,33 @@ header img {
   width: 180px;
   max-width: 100%;
 }
+h1, h2, h3 {
+  color: #d4af37;
+}
 main {
-  max-width: 850px;
+  max-width: 900px;
   margin: auto;
   padding: 16px;
 }
 section, details {
-  background: #f5f5f5;
+  background: #242424;
   padding: 18px;
   margin-bottom: 14px;
   border-radius: 10px;
-  border-left: 5px solid #d4af37;
+  border-left: 4px solid #d4af37;
+  scroll-margin-top: 100px;
 }
 summary {
+  color: #d4af37;
   font-weight: bold;
   cursor: pointer;
+  font-size: 18px;
 }
 button, .link {
   display: block;
   width: 100%;
   background: #d4af37;
-  color: #000000;
+  color: #111111;
   border: none;
   padding: 14px;
   margin: 10px 0;
@@ -55,11 +62,39 @@ button, .link {
   text-align: center;
 }
 button:disabled {
-  opacity: 0.75;
+  opacity: 0.8;
   cursor: default;
 }
+a { color: #e8c65a; }
+nav {
+  position: sticky;
+  top: 0;
+  background: #111111;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+nav a {
+  flex: 1;
+  font-size: 14px;
+}
+.merksatz {
+  background: #353020;
+  border-radius: 6px;
+  padding: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td, th {
+  border: 1px solid #666;
+  padding: 8px;
+  text-align: left;
+}
 footer {
-  color: #cccccc;
+  color: #aaa;
   text-align: center;
   padding: 20px;
 }
@@ -72,176 +107,467 @@ footer {
 alt="Gerüstbau-KI">
 <h1>Montageleiter-Trainer</h1>
 <p>Lernen – Verstehen – Prüfen</p>
+<p>Version 2.0 | 2026</p>
 </header>
+
+<nav>
+<a class="link" href="menu.html">Hauptmenü</a>
+<a class="link" href="#normen">Regelwerke</a>
+<a class="link" href="#training">Training</a>
+</nav>
 
 <main>
 
-<a class="link" href="menu.html">
-Zurück zum Hauptmenü
-</a>
-
 <section>
 <h2>Montageleiter Lernbereich</h2>
-<p>Wähle ein Lernkapitel und teste
-anschließend dein Wissen.</p>
+<p>Erweitere dein Fachwissen und bereite dich
+auf deine Prüfung vor.</p>
 </section>
 
 <details>
 <summary>1. Grundlagen Gerüstbau</summary>
-<p>Gerüstarten, Rahmen, Ständer, Riegel,
-Diagonalen, Beläge, Seitenschutz,
-Fußspindeln und Verankerungen.</p>
-<p>Merksatz: Jedes Bauteil erfüllt
-eine bestimmte Funktion.</p>
+
+<h3>Gerüstsysteme und Bauarten</h3>
+<ul>
+<li>Rahmengerüste</li>
+<li>Modulgerüste</li>
+<li>Stahlrohr-Kupplungsgerüste</li>
+</ul>
+
+<h3>Gerüstarten nach Verwendungszweck</h3>
+<ul>
+<li>Arbeitsgerüste</li>
+<li>Schutzgerüste</li>
+<li>Fanggerüste</li>
+<li>Dachfanggerüste</li>
+</ul>
+
+<h3>Gerüstkonstruktionen</h3>
+<ul>
+<li>Fassadengerüste</li>
+<li>Raumgerüste</li>
+<li>Hängegerüste</li>
+<li>Fahrbare Gerüste</li>
+</ul>
+
+<h3>Rahmengerüst</h3>
+<p>Vorgefertigte Rahmen bilden die
+Grundstruktur. Das System eignet sich
+besonders für regelmäßige Fassaden.</p>
+
+<h3>Modulgerüst</h3>
+<p>Modulständer mit systemabhängigen
+Verbindungsknoten ermöglichen flexible
+Gerüstkonstruktionen.</p>
+
+<h3>Stahlrohr-Kupplungsgerüst</h3>
+<p>Stahlrohre werden durch geeignete
+Kupplungen miteinander verbunden.</p>
+
+<h3>Bauteile und ihre Aufgaben</h3>
+<ul>
+<li>Rahmen: tragende Systembauteile.</li>
+<li>Ständer: vertikale Lastabtragung.</li>
+<li>Riegel: horizontale Verbindungen.</li>
+<li>Diagonalen: Aussteifung.</li>
+<li>Beläge: Arbeits- und Verkehrsflächen.</li>
+<li>Seitenschutz: Schutz gegen Absturz.</li>
+<li>Fußspindeln: Höhenausgleich und Lastübertragung.</li>
+<li>Verankerungen: Verbindung zum Bauwerk
+entsprechend dem Standsicherheitsnachweis.</li>
+</ul>
+
+<p class="merksatz">
+Merksatz: Eine Diagonale ist ein Bauteil
+und keine Gerüstart.
+</p>
 </details>
 
-<details>
+<details id="normen">
 <summary>2. Normen und Regelwerke</summary>
-<p>Wichtige Grundlagen sind die
-Betriebssicherheitsverordnung,
-TRBS 2121 Teil 1, DIN EN 12810,
-DIN EN 12811 und die einschlägigen
-DGUV-Regelwerke.</p>
-<p>Die gültigen Herstelleranleitungen
-sind systembezogen zu beachten.</p>
+
+<h3>Arbeitsschutzgesetz – ArbSchG</h3>
+<p>Grundlage für den betrieblichen
+Arbeitsschutz und die Gefährdungsbeurteilung.</p>
+<a class="link"
+href="https://www.gesetze-im-internet.de/arbschg/"
+target="_blank" rel="noopener noreferrer">
+Arbeitsschutzgesetz öffnen
+</a>
+
+<h3>Betriebssicherheitsverordnung</h3>
+<p>Regelt die sichere Verwendung von
+Arbeitsmitteln einschließlich Gerüsten.</p>
+<a class="link"
+href="https://www.gesetze-im-internet.de/betrsichv_2015/"
+target="_blank" rel="noopener noreferrer">
+BetrSichV öffnen
+</a>
+
+<h3>TRBS 2121 – Allgemeiner Teil</h3>
+<p>Grundlagen zur Beurteilung von
+Absturzgefährdungen und zur Auswahl
+geeigneter Schutzmaßnahmen.</p>
+<a class="link"
+href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS-2121"
+target="_blank" rel="noopener noreferrer">
+TRBS 2121 öffnen
+</a>
+
+<h3>TRBS 2121 Teil 1 – Gerüste</h3>
+<p>Besonders wichtig für Gerüstbauer
+und Montageleiter. Behandelt
+Absturzgefährdungen bei der Verwendung
+von Gerüsten.</p>
+<a class="link"
+href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/pdf/TRBS-2121-Teil-1.pdf"
+target="_blank" rel="noopener noreferrer">
+TRBS 2121 Teil 1 – Original-PDF
+</a>
+
+<h3>TRBS 2121 Teil 2 – Leitern</h3>
+<p>Behandelt Absturzgefährdungen bei der
+Verwendung von Leitern.</p>
+<a class="link"
+href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS-2121-Teil-2"
+target="_blank" rel="noopener noreferrer">
+TRBS 2121 Teil 2 öffnen
+</a>
+
+<h3>TRBS 2121 Teil 3 – Seilverfahren</h3>
+<p>Behandelt seilunterstützte Zugangs-
+und Positionierungsverfahren.</p>
+<a class="link"
+href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/pdf/TRBS-2121-Teil-3.pdf"
+target="_blank" rel="noopener noreferrer">
+TRBS 2121 Teil 3 – Original-PDF
+</a>
+
+<h3>TRBS 2121 Teil 4 – Personenheben</h3>
+<p>Behandelt das ausnahmsweise Heben
+von Beschäftigten mit Arbeitsmitteln,
+die dafür nicht vorgesehen sind.</p>
+<a class="link"
+href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS-2121-Teil-4"
+target="_blank" rel="noopener noreferrer">
+TRBS 2121 Teil 4 öffnen
+</a>
+
+<h3>Weitere technische Regeln</h3>
+<ul>
+<li>TRBS 1111: Gefährdungsbeurteilung.</li>
+<li>TRBS 1201: Prüfungen und Kontrollen.</li>
+<li>TRBS 1203: Zur Prüfung befähigte Personen.</li>
+</ul>
+<a class="link"
+href="https://www.baua.de/"
+target="_blank" rel="noopener noreferrer">
+Weitere TRBS bei der BAuA suchen
+</a>
+
+<h3>DIN EN 12810</h3>
+<p>Fassadengerüste aus vorgefertigten
+Bauteilen.</p>
+
+<h3>DIN EN 12811</h3>
+<p>Temporäre Konstruktionen für Bauwerke,
+darunter Leistungsanforderungen und
+Bemessungsgrundlagen für Arbeitsgerüste.</p>
+
+<h3>DIN 4420</h3>
+<p>Normenreihe zu Arbeits- und Schutzgerüsten.
+Den jeweils zutreffenden Teil und dessen
+Gültigkeit beachten.</p>
+
+<a class="link"
+href="https://www.dinmedia.de/"
+target="_blank" rel="noopener noreferrer">
+DIN-Normen suchen
+</a>
+<p>Vollständige DIN-Normen sind häufig
+kostenpflichtig.</p>
+
+<h3>DGUV und BG BAU</h3>
+<p>Vorschriften, Regeln, Informationen
+und Arbeitshilfen zur Unfallverhütung.</p>
+
+<a class="link"
+href="https://publikationen.dguv.de/"
+target="_blank" rel="noopener noreferrer">
+DGUV-Regelwerk öffnen
+</a>
+
+<a class="link"
+href="https://www.bgbau.de/"
+target="_blank" rel="noopener noreferrer">
+BG BAU öffnen
+</a>
+
+<h3>Herstellerunterlagen</h3>
+<p>Die gültige Aufbau- und
+Verwendungsanleitung des eingesetzten
+Gerüstsystems beachten.</p>
+
+<p class="merksatz">
+Merksatz: Gesetze, Verordnungen,
+technische Regeln und Normen haben
+unterschiedliche rechtliche Funktionen.
+Maßgeblich sind die jeweils geltenden
+Anforderungen und die konkrete
+Gerüstkonfiguration.
+</p>
 </details>
 
 <details>
 <summary>3. Arbeitssicherheit</summary>
-<p>Gefährdungsbeurteilung,
-Unterweisung, Absturzschutz,
-PSAgA und Rettungskonzept.</p>
-<p>Technische Schutzmaßnahmen haben
-grundsätzlich Vorrang vor
-personenbezogenen Maßnahmen.</p>
+
+<h3>Schutzmaßnahmen</h3>
+<p>Gefährdungen möglichst vermeiden.
+Schutzmaßnahmen nach ihrer Rangfolge
+auswählen: technisch, organisatorisch
+und personenbezogen.</p>
+
+<h3>PSAgA</h3>
+<p>Persönliche Schutzausrüstung gegen
+Absturz erfordert unter anderem geeignete
+Ausrüstung, Anschlagmöglichkeiten,
+Unterweisung und ein Rettungskonzept.</p>
+
+<h3>Gefährdungsbeurteilung</h3>
+<p>Gefährdungen vor Arbeitsbeginn ermitteln,
+bewerten und geeignete Maßnahmen festlegen.
+Bei Änderungen erneut beurteilen.</p>
+
+<p class="merksatz">
+Bei akuter Gefahr: Arbeit stoppen,
+Gefahrenbereich sichern und die
+verantwortliche Person informieren.
+</p>
 </details>
 
 <details>
 <summary>4. Last- und Breitenklassen</summary>
-<p>Gleichmäßig verteilte Nutzlasten:</p>
-<p>LK 1: 0,75 kN/m²<br>
-LK 2: 1,50 kN/m²<br>
-LK 3: 2,00 kN/m²<br>
-LK 4: 3,00 kN/m²<br>
-LK 5: 4,50 kN/m²<br>
-LK 6: 6,00 kN/m²</p>
-<p>Weitere Lastanforderungen und
-Herstellervorgaben beachten.</p>
-<p>Breitenklassen: W06, W09, W12,
-W15, W18, W21 und W24.</p>
+
+<h3>Lastklassen</h3>
+<table>
+<tr><th>Klasse</th><th>Flächenlast</th></tr>
+<tr><td>LK 1</td><td>0,75 kN/m²</td></tr>
+<tr><td>LK 2</td><td>1,50 kN/m²</td></tr>
+<tr><td>LK 3</td><td>2,00 kN/m²</td></tr>
+<tr><td>LK 4</td><td>3,00 kN/m²</td></tr>
+<tr><td>LK 5</td><td>4,50 kN/m²</td></tr>
+<tr><td>LK 6</td><td>6,00 kN/m²</td></tr>
+</table>
+
+<p>Die Werte beziehen sich auf die
+gleichmäßig verteilte Nutzlast.
+Weitere Lastanforderungen beachten.</p>
+
+<h3>Breitenklassen</h3>
+<table>
+<tr><th>Klasse</th><th>Breite w</th></tr>
+<tr><td>W06</td><td>0,60 bis unter 0,90 m</td></tr>
+<tr><td>W09</td><td>0,90 bis unter 1,20 m</td></tr>
+<tr><td>W12</td><td>1,20 bis unter 1,50 m</td></tr>
+<tr><td>W15</td><td>1,50 bis unter 1,80 m</td></tr>
+<tr><td>W18</td><td>1,80 bis unter 2,10 m</td></tr>
+<tr><td>W21</td><td>2,10 bis unter 2,40 m</td></tr>
+<tr><td>W24</td><td>ab 2,40 m</td></tr>
+</table>
+<p>Die tatsächlich erforderliche nutzbare
+Breite ist gesondert zu berücksichtigen.</p>
 </details>
 
 <details>
 <summary>5. Bodenpressung und Mathematik</summary>
-<p>Fläche = Länge × Breite</p>
-<p>Bodenpressung = Kraft / Fläche</p>
-<p>Beispiel: 8 kN / 0,16 m²
-= 50 kN/m².</p>
-<p>Die berechnete Bodenpressung
-muss mit der zulässigen
-Bodenpressung verglichen werden.</p>
+
+<h3>Flächenberechnung</h3>
+<p>A = Länge × Breite</p>
+
+<h3>Bodenpressung</h3>
+<p>p = F / A</p>
+<p>Beispiel: Ständerlast 8 kN,
+Unterlage 0,40 × 0,40 m.</p>
+<p>A = 0,16 m²</p>
+<p>p = 8 / 0,16 = 50 kN/m²</p>
+<p>Bei einer zulässigen Bodenpressung
+von 30 kN/m² wäre der zulässige
+Wert überschritten.</p>
+
+<h3>Feldlast</h3>
+<p>F = Fläche × Flächenlast</p>
+<p>Beispiel: 2,50 × 1,00 × 2,00
+= 5,00 kN.</p>
+
+<h3>Vereinfachte Lastverteilung</h3>
+<p>Bei ausdrücklich gleichmäßiger
+Lastverteilung auf vier Ständer:</p>
+<p>24 kN / 4 = 6 kN je Ständer.</p>
+
+<p class="merksatz">
+Tatsächliche Ständerlasten hängen von
+der Konstruktion und den Lastfällen ab.
+Diese Beispiele ersetzen keine Statik.
+</p>
 </details>
 
 <details>
 <summary>6. Verankerung und Standsicherheit</summary>
-<p>Verankerungen müssen entsprechend
+
+<p>Verankerungen, Aussteifungen und
+Aufstandsflächen sind entsprechend
 der vorgesehenen Gerüstkonfiguration
-und dem erforderlichen
-Standsicherheitsnachweis
-ausgeführt werden.</p>
-<p>Fehlende Verankerungen können
-die Standsicherheit gefährden.</p>
+und den erforderlichen Nachweisen
+auszuführen.</p>
+
+<h3>Wichtige Einflussgrößen</h3>
+<ul>
+<li>Gerüsthöhe und Geometrie.</li>
+<li>Windbeanspruchung.</li>
+<li>Netze und Planen.</li>
+<li>Verankerungsgrund.</li>
+<li>Lasten und Untergrund.</li>
+<li>Herstellerangaben.</li>
+</ul>
+
+<p class="merksatz">
+Erforderliche Verankerungen dürfen
+nicht eigenmächtig entfernt werden.
+</p>
 </details>
 
 <details>
 <summary>7. Prüfung und Dokumentation</summary>
-<p>Gerüste müssen vor der Verwendung
-entsprechend den geltenden
-Anforderungen geprüft werden.</p>
-<p>Mängel dokumentieren und
-gefährdete Bereiche sichern.</p>
+
+<h3>Gerüstersteller</h3>
+<p>Nach der Montage ist die erforderliche
+Prüfung durch eine zur Prüfung befähigte
+Person sicherzustellen und zu dokumentieren.</p>
+
+<h3>Gerüstnutzer</h3>
+<p>Vor dem Gebrauch sind die erforderliche
+Inaugenscheinnahme und gegebenenfalls
+Funktionskontrolle durch eine qualifizierte
+Person sicherzustellen.</p>
+
+<h3>Kontrollpunkte</h3>
+<ul>
+<li>Untergrund und Fußpunkte.</li>
+<li>Verankerung und Aussteifung.</li>
+<li>Beläge und Seitenschutz.</li>
+<li>Sichere Zugänge.</li>
+<li>Kennzeichnung und Dokumentation.</li>
+</ul>
+
+<p>Gefährliche Mängel müssen vor der
+weiteren Nutzung beseitigt werden.</p>
 </details>
 
 <details>
 <summary>8. Montageplanung</summary>
-<p>Materialbedarf, Personal,
-Transport, Untergrund,
-Montageablauf und
-Gefährdungen berücksichtigen.</p>
+<ul>
+<li>Auftrag und Gerüstkonfiguration klären.</li>
+<li>Baustelle und Untergrund beurteilen.</li>
+<li>Material und Personal planen.</li>
+<li>Montageablauf festlegen.</li>
+<li>Gefährdungen und Schutzmaßnahmen klären.</li>
+<li>Rettung und Notfallmaßnahmen vorbereiten.</li>
+<li>Prüfung und Übergabe organisieren.</li>
+</ul>
 </details>
 
 <details>
 <summary>9. Mitarbeiterführung</summary>
-<p>Arbeitsaufgaben eindeutig verteilen,
-Mitarbeiter unterweisen,
-Arbeitsabläufe überwachen
-und bei Gefahren eingreifen.</p>
+
+<p>Der Montageleiter organisiert und
+überwacht die Arbeiten im Rahmen seiner
+übertragenen Aufgaben und Befugnisse.</p>
+
+<ul>
+<li>Aufgaben eindeutig verteilen.</li>
+<li>Unterweisungen sicherstellen.</li>
+<li>Arbeitsabläufe kontrollieren.</li>
+<li>Bei Gefahren eingreifen.</li>
+<li>Mängel und Änderungen dokumentieren.</li>
+<li>Verantwortlichkeiten beachten.</li>
+</ul>
 </details>
 
-<section>
+<section id="training">
 <h2>Prüfungstraining</h2>
 <p id="stand"></p>
 <h3 id="frage"></h3>
 <div id="antworten"></div>
 <p id="ergebnis" role="status"></p>
+
 <button id="weiter" onclick="naechste()">
 Nächste Frage
 </button>
+
 <button onclick="start()">
 Training neu starten
 </button>
 </section>
 
 <section>
-<h3>Wichtiger Hinweis</h3>
-<p>Diese Testversion dient der
-Ausbildung und Prüfungsvorbereitung.
-Sie ersetzt keine Herstelleranleitung,
-Gefährdungsbeurteilung, fachkundige
-Prüfung oder statischen Nachweis.</p>
+<h3>Fachlicher Hinweis</h3>
+<p>Diese Testversion ist eine Lernhilfe.
+Sie ersetzt keine gültigen Regelwerke,
+Herstelleranleitungen, Gefährdungsbeurteilungen,
+erforderlichen Prüfungen oder statischen
+Nachweise.</p>
+<p>Keine offiziell anerkannte Prüfungsunterlage.
+Fachliche Prüfung vor öffentlicher Freigabe
+erforderlich.</p>
 </section>
 
 </main>
 
 <footer>
-Gerüstbau-KI | Lerntrainer 2026
+Gerüstbau-KI | Lerntrainer V2 | 2026
 </footer>
 
 <script>
 const fragen = [
 {
 f: "Was hat bei akuter Gefahr Vorrang?",
-a: ["Weiterarbeiten", "Arbeit stoppen und Bereich sichern", "Pause verschieben"],
+a: ["Weiterarbeiten",
+"Arbeit stoppen und Bereich sichern",
+"Pause verschieben"],
 r: 1,
-e: "Bei akuter Gefahr muss die gefährliche Tätigkeit eingestellt werden."
+e: "Gefährliche Tätigkeiten müssen eingestellt werden."
 },
 {
 f: "Welche Flächenlast gehört zur Lastklasse 3?",
 a: ["1,5 kN/m²", "3,0 kN/m²", "2,0 kN/m²"],
 r: 2,
-e: "Lastklasse 3 entspricht 2,0 kN/m² gleichmäßig verteilter Nutzlast."
+e: "Lastklasse 3 entspricht 2,0 kN/m²."
 },
 {
-f: "Wie groß ist die Bodenpressung bei 8 kN auf 0,16 m²?",
+f: "8 kN auf 0,16 m² ergeben welche Bodenpressung?",
 a: ["50 kN/m²", "25 kN/m²", "80 kN/m²"],
 r: 0,
-e: "8 geteilt durch 0,16 ergibt 50 kN/m²."
+e: "8 / 0,16 = 50 kN/m²."
 },
 {
-f: "Was ist bei einer fehlenden erforderlichen Verankerung zu tun?",
-a: ["Ignorieren", "Arbeit im Gefahrenbereich stoppen und Mangel fachgerecht beheben", "Belastung erhöhen"],
+f: "Eine erforderliche Verankerung fehlt. Was tun?",
+a: ["Ignorieren",
+"Arbeit im Gefahrenbereich stoppen, Bereich sichern und Mangel fachgerecht beheben",
+"Belastung erhöhen"],
 r: 1,
-e: "Die Standsicherheit muss wieder sichergestellt werden."
+e: "Die Standsicherheit muss sichergestellt werden."
 },
 {
 f: "Welche Schutzmaßnahmen haben grundsätzlich Vorrang?",
 a: ["Personenbezogene", "Keine", "Technische"],
 r: 2,
-e: "Technische Maßnahmen haben grundsätzlich Vorrang."
+e: "Technische Schutzmaßnahmen haben Vorrang."
 },
 {
 f: "Was bedeutet AuV?",
-a: ["Aufbau- und Verwendungsanleitung", "Arbeits- und Verkehrsordnung", "Anker- und Verbindungsprüfung"],
+a: ["Aufbau- und Verwendungsanleitung",
+"Arbeits- und Verkehrsordnung",
+"Anker- und Verbindungsprüfung"],
 r: 0,
 e: "Die AuV enthält systembezogene Herstelleranweisungen."
 },
@@ -249,25 +575,59 @@ e: "Die AuV enthält systembezogene Herstelleranweisungen."
 f: "Welche Flächenlast gehört zur Lastklasse 4?",
 a: ["2,0 kN/m²", "3,0 kN/m²", "6,0 kN/m²"],
 r: 1,
-e: "Lastklasse 4 entspricht 3,0 kN/m² gleichmäßig verteilter Nutzlast."
+e: "Lastklasse 4 entspricht 3,0 kN/m²."
 },
 {
-f: "Wie groß ist eine Unterlage von 0,5 × 0,5 m?",
-a: ["1,0 m²", "0,5 m²", "0,25 m²"],
+f: "Wie groß ist eine Unterlage von 0,50 × 0,50 m?",
+a: ["1,00 m²", "0,50 m²", "0,25 m²"],
 r: 2,
-e: "0,5 mal 0,5 ergibt 0,25 m²."
+e: "0,50 × 0,50 = 0,25 m²."
 },
 {
-f: "Was ist vor dem Einsatz von PSAgA zu berücksichtigen?",
-a: ["Geeignete Anschlagpunkte, Unterweisung und Rettungskonzept", "Nur die Farbe des Gurtes", "Nichts"],
+f: "Was ist beim Einsatz von PSAgA erforderlich?",
+a: ["Geeignete Anschlagmöglichkeiten, Unterweisung und Rettungskonzept",
+"Nur ein Auffanggurt",
+"Keine Vorbereitung"],
 r: 0,
 e: "Die sichere Anwendung und Rettung müssen vorbereitet sein."
 },
 {
-f: "Ersetzt eine einfache Rechen-App einen statischen Nachweis?",
+f: "Ersetzt eine Rechen-App einen statischen Nachweis?",
 a: ["Immer", "Nein", "Bei kleinen Gerüsten immer"],
 r: 1,
 e: "Eine vereinfachte Rechenhilfe ersetzt keinen erforderlichen statischen Nachweis."
+},
+{
+f: "Welcher Teil der TRBS 2121 behandelt Gerüste?",
+a: ["Teil 2", "Teil 4", "Teil 1"],
+r: 2,
+e: "Teil 1 behandelt Absturzgefährdungen bei der Verwendung von Gerüsten."
+},
+{
+f: "Welche Aufgabe hat eine Diagonale?",
+a: ["Aussteifung", "Höhenausgleich", "Arbeitsfläche"],
+r: 0,
+e: "Diagonalen dienen der Aussteifung."
+},
+{
+f: "Welches ist ein Gerüstsystem?",
+a: ["Fußspindel", "Modulgerüst", "Bordbrett"],
+r: 1,
+e: "Ein Modulgerüst ist ein Gerüstsystem. Fußspindeln und Bordbretter sind Bauteile."
+},
+{
+f: "Welche Breite gehört zur Breitenklasse W09?",
+a: ["0,60 bis unter 0,90 m",
+"1,20 bis unter 1,50 m",
+"0,90 bis unter 1,20 m"],
+r: 2,
+e: "W09 umfasst Breiten von 0,90 bis unter 1,20 m."
+},
+{
+f: "24 kN werden gleichmäßig auf vier Ständer verteilt. Wie groß ist die Last je Ständer?",
+a: ["6 kN", "8 kN", "12 kN"],
+r: 0,
+e: "Bei gleichmäßiger Verteilung gilt: 24 / 4 = 6 kN."
 }
 ];
 
@@ -277,13 +637,16 @@ let beantwortet = false;
 
 function anzeigen() {
   beantwortet = false;
+
   document.getElementById("ergebnis").textContent = "";
   document.getElementById("antworten").innerHTML = "";
+
   document.getElementById("stand").textContent =
     "Frage " + (nummer + 1) + " von " +
     fragen.length + " | Punkte: " + punkte;
 
   const q = fragen[nummer];
+
   document.getElementById("frage").textContent = q.f;
   document.getElementById("weiter").disabled = true;
 
@@ -298,6 +661,7 @@ function anzeigen() {
 function pruefen(i) {
   if (beantwortet) return;
   beantwortet = true;
+
   const q = fragen[nummer];
   const richtig = i === q.r;
 
@@ -310,36 +674,45 @@ function pruefen(i) {
     "Frage " + (nummer + 1) + " von " +
     fragen.length + " | Punkte: " + punkte;
 
-  const buttons = document.querySelectorAll("#antworten button");
-  buttons.forEach((b, index) => {
-    b.disabled = true;
-    if (index === q.r) {
-      b.style.background = "#237a38";
-      b.style.color = "#ffffff";
-    } else if (index === i) {
-      b.style.background = "#a52626";
-      b.style.color = "#ffffff";
-    }
-  });
+  document.querySelectorAll("#antworten button")
+    .forEach((b, index) => {
+      b.disabled = true;
+
+      if (index === q.r) {
+        b.style.background = "#237a38";
+        b.style.color = "#ffffff";
+      } else if (index === i) {
+        b.style.background = "#a52626";
+        b.style.color = "#ffffff";
+      }
+    });
 
   document.getElementById("weiter").disabled = false;
 }
 
 function naechste() {
   if (!beantwortet) return;
+
   nummer++;
 
   if (nummer >= fragen.length) {
     document.getElementById("frage").textContent =
       "Training abgeschlossen!";
+
     document.getElementById("stand").textContent =
       punkte + " von " + fragen.length + " Punkten";
+
     document.getElementById("antworten").innerHTML = "";
+
     document.getElementById("ergebnis").textContent =
-      "Ergebnis: " + Math.round(punkte / fragen.length * 100) + "%";
+      "Ergebnis: " +
+      Math.round(punkte / fragen.length * 100) + "%";
+
     document.getElementById("weiter").disabled = true;
+    beantwortet = false;
     return;
   }
+
   anzeigen();
 }
 
@@ -348,6 +721,11 @@ function start() {
   punkte = 0;
   anzeigen();
 }
+
+document.querySelector('a[href="#normen"]')
+  .addEventListener("click", () => {
+    document.getElementById("normen").open = true;
+  });
 
 start();
 </script>
